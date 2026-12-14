@@ -3,6 +3,17 @@
     "apps": [],
     "details": [
       {
+        "appID": "LU7KD3F268.com.greenvital.petshift",
+        "paths": [
+          "/invite/",
+          "/invite",
+          "/auth/confirm/",
+          "/auth/confirm",
+          "/auth/reset/",
+          "/auth/reset"
+        ]
+      },
+      {
         "appID": "LU7KD3F268.com.greenvital.petshift.dev",
         "paths": [
           "/auth/confirm/*",

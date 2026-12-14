@@ -5,6 +5,18 @@
     ],
     "target": {
       "namespace": "android_app",
+      "package_name": "com.greenvital.petshift",
+      "sha256_cert_fingerprints": [
+        "AF:DB:D9:16:C8:C7:41:51:94:09:85:26:74:46:E0:31:0E:6E:1A:F7:07:BD:B9:79:29:BA:AC:C4:47:D1:25:79"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
       "package_name": "com.petshift.app",
       "sha256_cert_fingerprints": [
         "6B:34:6B:70:8F:AD:0E:46:6E:3E:0C:AF:9C:52:7C:77:ED:53:4A:29:90:59:C1:A1:6E:50:5E:CA:FE:91:94:EB"
