@@ -15,7 +15,7 @@
       'Tap a photo in the care list to see who shared it and when. You can save it to your phone.'],
     report: ['recap', 'Maple’s daily report shows four completed activities, the walk photo and Jamie’s note about dinner.',
       'All four activities are done. Jamie included a photo and a note about how Maple settled in after dinner.'],
-    today: ['sitter', 'Jamie’s checklist shows backyard play at 1:30 PM, then dinner at 5:30 PM. Completed tasks appear below.',
+    today: ['sitter', 'Breakfast and the morning walk are checked off. Backyard play is next at 1:30 PM, followed by dinner at 5:30 PM.',
       'See what’s next and check off care as you go. Tap the camera beside an activity to add a photo.'],
     plan: ['plan', 'Care plan preview with Maple’s feeding instructions, leash reminder and schedule for her next visit.',
       'Maple’s family left instructions for meals and walks, including where to find the food scoop.'],
