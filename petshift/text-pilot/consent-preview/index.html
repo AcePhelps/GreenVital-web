@@ -20,6 +20,49 @@ footer{border-top:1px solid #dde6df;padding-block:14px}footer nav{display:flex;g
 
 header p:first-child{margin:0 0 .4rem;font-weight:600}.sample{margin-top:1rem;padding:.75rem 1rem;border-left:3px solid #528368;background:#f1f6f1}
 button:disabled{background:#e2e8e4;color:#4e6054;cursor:default}.consent{margin-bottom:.7rem}.recipient{font-variant-numeric:tabular-nums}.review{max-width:36rem;margin:1rem auto;text-align:center}
+
+:root{--ink:#073d31;--leaf:#06533c;--mint:#d7efde;--copy:#324c45;--paper:#fffdf7;--gap:clamp(19px,5vw,36px)}
+html{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+body{padding:clamp(10px,3vw,30px);margin:0;letter-spacing:-.012em}
+main{max-width:39rem;border:1px solid #d8e6dc;border-radius:28px;box-shadow:0 10px 38px #063d3109;background:white;margin:2vh auto;overflow-wrap:anywhere}
+header{background:var(--mint);border-radius:27px 27px 0 0;padding:calc(var(--gap)*.82) var(--gap);border:0}
+header h1,.opening h1{font-weight:760;font-size:clamp(1.65rem,6vw,2.1rem);line-height:1.15;letter-spacing:-.045em}
+header h1:before,.opening h1:before{content:"";display:inline-block;width:1.15em;height:1.12em;vertical-align:-.18em;margin-right:.15em;transform:rotate(-12deg);color:var(--leaf);
+background:radial-gradient(ellipse 10% 15% at 13% 40%,currentColor 93%,transparent),
+radial-gradient(ellipse 11% 16% at 36% 22%,currentColor 93%,transparent),
+radial-gradient(ellipse 11% 16% at 64% 22%,currentColor 93%,transparent),
+radial-gradient(ellipse 10% 15% at 87% 40%,currentColor 93%,transparent),
+radial-gradient(ellipse 23% 24% at 50% 63%,currentColor 95%,transparent),
+radial-gradient(ellipse 18% 17% at 34% 72%,currentColor 94%,transparent),
+radial-gradient(ellipse 18% 17% at 66% 72%,currentColor 94%,transparent)}
+header p{margin-top:.48rem;font-size:.96rem;color:var(--copy)}
+header data{white-space:nowrap;font-weight:650;color:var(--ink)}
+article{padding:var(--gap);color:var(--copy)}
+article h2{font-size:clamp(1.4rem,4.6vw,1.8rem);letter-spacing:-.035em;line-height:1.15;color:var(--ink);text-wrap:balance}
+article h2:before{content:"";display:block;width:2.4rem;height:5px;border-radius:10px;background:#ffce57;margin-bottom:.8rem}
+.field,.recipient{font-weight:650;color:var(--ink)}
+.field{margin-top:1.1rem}
+input[type=tel]{border-color:#6e897e;border-radius:14px;padding:12px 15px;min-height:50px;color:var(--ink);font-size:1.05rem}
+.consent{background:#f2faf4;border-radius:16px;border-color:#b6d7c3;color:var(--ink);line-height:1.45;padding:16px}
+.consent:has(input:checked){background:#e3f6e8;border-color:var(--leaf)}
+.consent input{accent-color:var(--leaf)}
+a{color:var(--leaf);font-weight:600;text-underline-offset:.18em}
+.disclosure,.skip,footer{color:#425d54;font-size:.94rem}
+button{border-radius:100px;min-height:52px;background:var(--leaf);font-weight:650;padding:13px 18px;line-height:1.35;white-space:normal}
+button:enabled:hover{background:var(--ink)}
+button:disabled{background:#e2e8e4;color:#4e6054;cursor:default}
+footer{padding:16px var(--gap);border-top:1px solid #ddebe0}
+footer p{margin:0}
+footer nav{gap:0 1.2rem}
+footer a{min-height:48px}
+:focus-visible{outline:3px solid #125fa1;outline-offset:3px}
+.opening{margin-top:10vh;background:var(--mint);padding:var(--gap);border:none}
+.opening h1{margin:0}
+.opening p{color:var(--copy);margin:1em 0 0}
+@media(max-width:380px){.consent{padding:12px;gap:10px}header data{display:block}}
+
+.sample{background:#fff5d3;border-radius:12px;border-left:4px solid #ffce57}
+.review{max-width:39rem;text-align:center}
 </style></head><body><main><header><p>PetShift · Private text and photo pilot</p><h1>GreenVital LLC</h1><p>Business texting number · <strong>(877) 788-0333</strong></p></header>
 <article><h2>Get pilot updates by text</h2>
 <p class="sample"><strong>Proposed form · Preview only</strong><br>This sample cannot save consent or send a message.</p>

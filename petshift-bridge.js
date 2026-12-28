@@ -35,7 +35,7 @@
     return null;
   }
 
-  function inviteDeepLink() {
+  function inviteDeepLink(hash) {
     const pathSegments = path.split("/").filter(Boolean);
     const hashSegments = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
 
@@ -45,31 +45,47 @@
     );
   }
 
-  let deepLink = null;
+  if (path.startsWith("/invite/")) {
+    // A second invitation in the same tab may change only the fragment.
+    const heading = titleTarget?.textContent;
+    const instructions = copyTarget?.textContent;
+    const slot = document.createComment("Open in PetShift");
+    openButton?.before(slot);
+    let initialized = false;
+    let timer;
+    function showInvitation() {
+      const fragment = window.location.hash;
+      if (fragment === "#main" && initialized) return;
+      initialized = true;
+      window.clearTimeout(timer);
+      const target = inviteDeepLink(fragment);
+      if (!target) {
+        if (titleTarget) titleTarget.textContent = "This invitation link is incomplete";
+        if (copyTarget) copyTarget.textContent = "Open the full link you received or ask the sender for a new one.";
+        openButton?.remove();
+        return;
+      }
+      if (titleTarget) titleTarget.textContent = heading;
+      if (copyTarget) copyTarget.textContent = instructions;
+      if (openButton) {
+        openButton.setAttribute("href", target);
+        slot.after(openButton);
+      }
+      timer = window.setTimeout(() => {
+        if (window.location.hash === fragment) window.location.href = target;
+      }, 650);
+    }
+    window.addEventListener("hashchange", showInvitation);
+    showInvitation();
+    return;
+  }
 
+  // Account links open only on a deliberate tap.
+  let deepLink = null;
   if (path.startsWith("/auth/confirm/")) {
     deepLink = appScheme + "auth/confirm" + query + hash;
   } else if (path.startsWith("/auth/reset/")) {
     deepLink = appScheme + "auth/reset-password" + query + hash;
-  } else if (path.startsWith("/invite/")) {
-    deepLink = inviteDeepLink();
-  }
-
-  if (!deepLink && path.startsWith("/invite/")) {
-    if (titleTarget) {
-      titleTarget.textContent = "This invite link is invalid";
-    }
-
-    if (copyTarget) {
-      copyTarget.textContent =
-        "Please ask the sender for a fresh PetShift invite link, then try again.";
-    }
-
-    if (openButton) {
-      openButton.remove();
-    }
-
-    return;
   }
 
   if (!deepLink) {
@@ -91,14 +107,5 @@
 
   if (openButton && deepLink) {
     openButton.setAttribute("href", deepLink);
-  }
-
-  // Auth links stop on the branded handoff page so an app-open prompt never
-  // appears over a blank redirect page. Invitations retain their established
-  // automatic handoff behavior.
-  if (path.startsWith("/invite/")) {
-    window.setTimeout(() => {
-      window.location.href = deepLink;
-    }, 650);
   }
 })();

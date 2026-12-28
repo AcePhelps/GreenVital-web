@@ -1,0 +1,101 @@
+/* Standalone fallback for the private invitation page, which permits no web fonts. */
+.handoff {
+  --grove: #073d31;
+  --wash: #d7efde;
+  --body: #324c45;
+  --evergreen: #06533c;
+  --sun: #ffce57;
+  background: #fffdf7;
+  color: var(--grove);
+  font: 1.06rem/1.55 Geist, system-ui, sans-serif;
+  margin: 0;
+  padding: 0 clamp(14px,4vw,44px) 32px;
+  overflow-wrap: anywhere;
+}
+.handoff * { box-sizing: border-box }
+.handoff img { display: block; height: auto; max-width: 100% }
+.link-header, .link-footer, .legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 24px;
+}
+.link-header {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 18px 0;
+  justify-content: space-between;
+  gap: 12px;
+}
+.link-header img { width: clamp(124px,17vw,158px) }
+.link-header a, .link-footer a, .legal-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--evergreen);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .96rem;
+}
+.link-header a:hover, .link-footer a:hover, .legal-nav a:hover { text-decoration: underline }
+.link-card {
+  max-width: 36rem;
+  text-align: center;
+  margin: clamp(1rem,8vh,6rem) auto 16px;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 0 10px 38px #063d3109;
+  border: 1px solid #d8e6dc;
+}
+.art {
+  background: var(--wash);
+  border-radius: 29px 29px 0 0;
+  padding: clamp(20px,4vh,40px);
+}
+.art img { margin: auto; width: clamp(118px,32vw,176px) }
+.message { padding: clamp(24px,5vw,44px) clamp(18px,5vw,40px) }
+.handoff h1 {
+  font: 700 clamp(2rem,6vw,2.85rem)/1.04 Bricolage,system-ui,sans-serif;
+  text-wrap: balance;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.message h1:after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 6px;
+  margin: 12px auto 18px;
+  background: var(--sun);
+  border-radius: 100%;
+  transform: rotate(-3deg);
+}
+.message p { max-width: 26rem; margin: 0 auto; color: var(--body); text-wrap: pretty }
+.handoff .gv-action, #start-text {
+  margin-top: 24px;
+  white-space: normal;
+  padding: 13px 26px;
+  line-height: 1.35;
+  min-height: 54px;
+}
+.link-footer a { color: var(--body); font-size: .89rem }
+.pilot { max-width: 52rem; margin: 24px auto }
+.pilot-hero { display: flex; align-items: center; gap: 16px; background: var(--wash); border-radius: 30px; padding: clamp(24px,4vw,48px) }
+.pilot-hero p { margin-top: 10px }
+.pilot-hero img { width: 24% }
+.legal-nav { margin-block: 10px }
+.content { max-width: 40rem; margin: auto }
+.content section { padding: 24px 4px; border-top: 1px solid #d8e6dc }
+.content h2 { font-size: 1.7rem }
+.content p { margin-top: 12px }
+.content a { color: var(--evergreen); text-decoration: underline }
+#start-text { display: inline-flex; align-items: center; text-align: center; border-radius: 48px; color: white; background: var(--evergreen); text-decoration: none; font-weight: 600; margin-top: 8px }
+@media (max-width: 560px) {
+  .link-card, .pilot { margin-top: 4px }
+  .link-header { padding: 10px 4px }
+  .pilot-hero { flex-direction: column-reverse; text-align: center }
+  .pilot-hero img { width: 104px }
+  .message .gv-action, #start-text { width: 100%; justify-content: center }
+  .link-footer, .legal-nav { column-gap: 16px }
+}
