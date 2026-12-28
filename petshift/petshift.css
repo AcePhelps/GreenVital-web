@@ -137,7 +137,6 @@ dialog::backdrop{background:#041e18b3;backdrop-filter:blur(6px)}
 .gv-full[aria-pressed=true]{cursor:zoom-out;width:max(100%,540px)}
 .gv-full[aria-pressed=true] img{max-height:none}
 .gv-zoom .gv-tools{left:0;z-index:1}
-@media(max-height:580px){.gv-full img{max-height:none}}
 .gv-tools{display:flex;align-items:center;gap:4px;padding:6px;background:var(--paper);position:sticky;top:0;border-bottom:1px solid #d7efde}
 .gv-tools strong{flex:1;text-align:center;font-size:15px;line-height:1.25;text-wrap:balance}
 .gv-tools button{display:grid;place-items:center;flex:0 0 46px;height:46px;background:#e6f5ea;border-radius:50%}
