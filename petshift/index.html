@@ -1,222 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   PetShift by GreenVital | Private pet care coordination
-  </title>
-  <meta content="PetShift is a private, invitation-based pet-care coordination app for known owners and sitters, with live schedules, care instructions, photos, notes, and recaps." name="description"/>
-  <meta content="#faf9f6" name="theme-color"/>
-  <link href="/greenvital-mark.svg" rel="icon" type="image/svg+xml"/>
-  <link href="/greenvital.css?v=20261127-compact" rel="stylesheet"/>
-  <link href="/greenvital-pages.css?v=20261127-compact" rel="stylesheet"/>
-  <meta content="PetShift by GreenVital" property="og:title"/>
-  <meta content="Private pet care plans, live schedules, trusted sitter handoff, activity photos, and automatic recaps." property="og:description"/>
-  <meta content="website" property="og:type"/>
-  <meta content="/petshift/assets/petshift-care-handoff-hero.png" property="og:image">
-  </meta>
-   <link rel="preload" href="/assets/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/site-experience.js?v=20261127-studio" defer></script>
- </head>
- <body class="gv-product-page" data-product="pet">
-  <a class="gv-skip-link" href="#main">
-   Skip to content
-  </a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf7">
+  <title>PetShift — A shared care plan for your pet and their sitter</title>
+  <meta name="description" content="Plan meals, walks and daily care with a sitter you know. Follow check-ins, read notes and see the photos your sitter shares in PetShift.">
+  <link rel="canonical" href="https://greenvital.app/petshift/">
+  <meta property="og:title" content="PetShift — How’s your pet doing today?">
+  <meta property="og:description" content="Share a routine with your sitter and follow your pet’s day.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://greenvital.app/petshift/assets/maple.webp">
+  <link rel="icon" href="assets/petshift_mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/maple.webp">
+  <link rel="stylesheet" href="petshift.css">
+  <script src="petshift.js" defer></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="gv-symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12 5 5L20 6.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></symbol>
+  </svg>
+  <a class="gv-skip" href="#main">Skip to content</a>
   <header class="gv-header">
-   <div class="gv-shell">
-    <a class="gv-brand" href="/">
-     <img alt="" height="32" src="/greenvital-mark.svg" width="32"/>
-     GreenVital
-    </a>
-    <nav aria-label="Main navigation" class="gv-nav">
-      <a href="/apps/">Apps</a>
-      <a href="/support/">Support</a>
-      <a href="/#principles">About</a>
+    <a href="#top" class="gv-brand"><img alt="PetShift home" src="assets/petshift_wordmark.svg" width="150" height="40"></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#how-it-works">How it works</a>
+      <a href="#owners" data-role="parent">For pet parents</a>
+      <a href="#sitters" data-role="sitter">For sitters</a>
+      <a href="#faq">FAQ</a>
     </nav>
-   </div>
+    <button class="gv-action" data-invite aria-haspopup="dialog">Get early access <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="gv-menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </header>
-  <main class="gv-shell" id="main">
-   <div class="gv-detail-breadcrumb">
-    <a href="/apps/">
-     All apps
-    </a>
-    <span aria-hidden="true">
-     /
-    </span>
-    <span>
-     PetShift
-    </span>
-   </div>
-   <section class="gv-detail-hero">
-    <div>
-     <p class="gv-eyebrow">
-      PetShift
-     </p>
-     <h1>
-      A clear care plan for your pet.
-     </h1>
-     <p class="gv-detail-lead">
-      Share your pet’s routine with a sitter you trust. They see what needs doing. You see updates, photos, and a record of care.
-     </p>
-     <div class="gv-detail-actions">
-      <a class="gv-button" href="mailto:support@greenvital.app?subject=PetShift%20Private%20Beta">
-       Ask to join the private beta
-      </a>
-      <a class="gv-button gv-button-secondary" href="#how-it-works">
-       See how it works
-      </a>
-     </div>
-     <p class="gv-detail-badge">
-      Private beta · For owners and sitters who already know each other
-     </p>
-    </div>
-    <figure class="gv-detail-visual">
-     <img alt="PetShift owner view of completed and scheduled care" height="2622" src="/assets/previews/petshift-owner-live-schedule-3269b92-640.webp" srcset="/assets/previews/petshift-owner-live-schedule-3269b92-360.webp 360w, /assets/previews/petshift-owner-live-schedule-3269b92-640.webp 640w, /assets/previews/petshift-owner-live-schedule-3269b92-960.webp 960w, /assets/previews/petshift-owner-live-schedule-3269b92.webp 1206w" sizes="(max-width:720px) 70vw, 380px" data-full-src="/assets/previews/petshift-owner-live-schedule-3269b92.webp" width="1206"/>
-     <figcaption>
-      A real screen from PetShift.
-     </figcaption>
-    </figure>
-   </section>
-   <nav class="gv-doc-nav" aria-label="PetShift on this page"><a href="#owners">For owners</a><a href="#sitters">For sitters</a><a href="#how-it-works">How it works</a><a href="#screens">App screens</a><a href="#safety">Privacy &amp; support</a></nav>
-   <section class="gv-detail-section">
-    <h2>
-     A clear view for each of you.
-    </h2>
-    <div class="gv-detail-split">
-     <article id="owners">
-      <h3>
-       For pet owners
-      </h3>
-      <p>
-       Build the plan once. Adjust meals, walks, and other tasks for each stay. See progress and stay in touch with your sitter.
-      </p>
-     </article>
-     <article id="sitters">
-      <h3>
-       For pet sitters
-      </h3>
-      <p>
-       See today’s tasks and important contacts. Mark tasks complete, skipped, or cancelled, and add a note or photo when helpful.
-      </p>
-     </article>
-    </div>
-   </section>
-   <section class="gv-detail-section" id="how-it-works">
-    <h2>
-     From your routine to their checklist.
-    </h2>
-    <ol class="gv-detail-steps">
-     <li>
-      <h3>
-       Add your pet
-      </h3>
-      <p>
-       Save care instructions, routines, preferences, and emergency contacts.
-      </p>
-     </li>
-     <li>
-      <h3>
-       Plan the stay
-      </h3>
-      <p>
-       Choose the dates and adjust care times for this stay.
-      </p>
-     </li>
-     <li>
-      <h3>
-       Invite your sitter
-      </h3>
-      <p>
-       Send a private invitation to someone you trust.
-      </p>
-     </li>
-     <li>
-      <h3>
-       Follow along
-      </h3>
-      <p>
-       See tasks, notes, photos, and care summaries as your sitter adds them.
-      </p>
-     </li>
-    </ol>
-   </section>
-   <section class="gv-detail-section" id="screens">
-    <h2>
-     See the care flow.
-    </h2>
-    <div class="gv-screen-grid">
-     <figure>
-      <img alt="PetShift stay plan with care instructions" height="2622" loading="lazy" src="/assets/previews/petshift-stay-plan-102723c-640.webp" srcset="/assets/previews/petshift-stay-plan-102723c-360.webp 360w, /assets/previews/petshift-stay-plan-102723c-640.webp 640w, /assets/previews/petshift-stay-plan-102723c-960.webp 960w, /assets/previews/petshift-stay-plan-102723c.webp 1206w" sizes="(max-width:720px) 70vw, 380px" data-full-src="/assets/previews/petshift-stay-plan-102723c.webp" width="1206"/>
-      <figcaption>
-       1. Make the plan
-      </figcaption>
-     </figure>
-     <figure>
-      <img alt="PetShift sitter daily task list" height="2622" loading="lazy" src="/assets/previews/petshift-sitter-today-bc64c0c-640.webp" srcset="/assets/previews/petshift-sitter-today-bc64c0c-360.webp 360w, /assets/previews/petshift-sitter-today-bc64c0c-640.webp 640w, /assets/previews/petshift-sitter-today-bc64c0c-960.webp 960w, /assets/previews/petshift-sitter-today-bc64c0c.webp 1206w" sizes="(max-width:720px) 70vw, 380px" data-full-src="/assets/previews/petshift-sitter-today-bc64c0c.webp" width="1206"/>
-      <figcaption>
-       2. Follow the checklist
-      </figcaption>
-     </figure>
-     <figure>
-      <img alt="PetShift care report history" height="2622" loading="lazy" src="/assets/previews/petshift-reports-c58a1bb-640.webp" srcset="/assets/previews/petshift-reports-c58a1bb-360.webp 360w, /assets/previews/petshift-reports-c58a1bb-640.webp 640w, /assets/previews/petshift-reports-c58a1bb-960.webp 960w, /assets/previews/petshift-reports-c58a1bb.webp 1206w" sizes="(max-width:720px) 70vw, 380px" data-full-src="/assets/previews/petshift-reports-c58a1bb.webp" width="1206"/>
-      <figcaption>
-       3. Review the stay
-      </figcaption>
-     </figure>
-    </div>
-   </section>
-   <section class="gv-detail-section" id="safety">
-    <h2>
-     Private care, with clear limits.
-    </h2>
-    <p>
-     Invitations give your sitter access to the care information for their assigned stay. PetShift does not find or book sitters, take payments, track GPS location, or independently verify that care happened.
-    </p>
-    <p>
-     For an urgent pet health or safety concern, contact the owner, a veterinarian, or local emergency help directly.
-    </p>
-    <div class="gv-detail-links">
-     <a href="/petshift/support/">
-      Get help
-     </a>
-     <a href="/petshift/privacy/">
-      Privacy
-     </a>
-     <a href="/petshift/terms/">
-      Terms
-     </a>
-     <a href="/petshift/delete-account/">
-      Delete an account
-     </a>
-    </div>
-   </section>
+  <main id="main">
+    <section class="gv-hero gv-wide" aria-labelledby="headline">
+      <img class="gv-sky" src="assets/maple.webp" fetchpriority="high" width="1920" height="819" alt="Maple, a golden retriever in a green collar, outside on a sunny walk">
+      <div class="gv-lead">
+        <h1 id="headline">How’s your pet<br>doing <span>today?<svg viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 17Q92-9 244 7q12 1 14 6t-11 3Q120 6 13 21Q-1 23 1 17"/></svg></span></h1>
+        <p>Share your pet’s routine with a sitter you trust. Follow along with check-ins, photos and daily updates.</p>
+        <div class="gv-actions">
+          <button class="gv-action" data-invite aria-haspopup="dialog">Get early access <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a href="#how-it-works" class="gv-explore">How it works <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <svg class="gv-rays" aria-hidden="true" viewBox="0 0 95 95"><path d="M39 68Q25 64 9 64m41-16Q32 30 21 25m51 6L66 5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
+      <button aria-haspopup="dialog" data-walk class="gv-receipt" type="button" aria-label="Maple’s morning walk. See the check-in in PetShift">
+        <span class="gv-walk"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 21v9M24 22v8M13 25h8m-12-3c-3-1-4-3-4-6l3 2h11l3-7v-5l5 3 1 4 5 1-1 4h-5l-2 5m-6-5 7 3M14 18 7 6H3M7 6a2.5 2.5 0 1 1-4 2" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg></span>
+        <span><strong>Morning walk</strong><small>Maple · 9:23 AM</small></span>
+        <span class="gv-check"><svg aria-hidden="true"><use href="#check"/></svg></span>
+      </button>
+    </section>
+    <section class="gv-steps gv-frame" id="how-it-works" aria-labelledby="how-title">
+      <h2 id="how-title">How PetShift works</h2>
+      <ol>
+        <li><img src="assets/routine.svg" width="168" height="128" alt="">
+          <h3>Plan the stay</h3><p>Save meals, walks and medication times. Adjust the routine for just this visit.</p></li>
+        <li><img src="assets/invite.svg" width="168" height="128" alt="">
+          <h3>Invite your sitter</h3><p>Send a private invitation to someone you know. They can review the care plan before accepting.</p></li>
+        <li><img src="assets/moment.svg" width="168" height="128" alt="">
+          <h3>See how it went</h3><p>Your sitter checks off care as they go. Open the daily report to see the notes and photos they shared.</p></li>
+      </ol>
+    </section>
+    <section class="gv-story gv-wide" id="screens" aria-labelledby="view-head">
+      <div class="gv-switches">
+        <div class="gv-toggle" role="group" aria-label="Choose a view">
+          <button id="owners" data-role="parent" aria-pressed="true">Pet parent</button>
+          <button id="sitters" data-role="sitter" aria-pressed="false">Sitter</button>
+        </div>
+        <h2 id="view-head">A peek into <br>Maple’s day</h2>
+        <p id="view-intro">See what Jamie checked off for Maple, what’s coming up and how the day ended.</p>
+        <div class="gv-list" role="group" aria-label="Choose an app screen">
+          <button data-shot="home" aria-pressed="true"><span>Follow today’s care</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-shot="plan" aria-pressed="false"><span>Review the stay plan</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-shot="report" aria-pressed="false"><span>Read the daily report</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="gv-device-area">
+        <svg aria-hidden="true" class="gv-trail" viewBox="0 0 570 400" fill="none"><path d="M0 282C150 375 196 120 92 179S355 354 455 184 620 97 570 146" stroke="currentColor" stroke-dasharray="9 13" stroke-width="3" stroke-linecap="round"/></svg>
+        <button class="gv-phone" aria-label="Enlarge app screen" aria-haspopup="dialog">
+          <img id="screen" src="assets/petshift-parent-home-513.png" loading="lazy" width="796" height="1680" alt="Parent Home. Jamie marked Maple’s breakfast and morning walk complete.">
+          <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <span class="gv-sr" aria-live="polite" id="screen-status"></span>
+      </div>
+    </section>
+    <section id="faq" class="gv-questions gv-frame" aria-labelledby="questions">
+      <div><h2 id="questions">Good to know</h2><a class="gv-link" href="support/index.html">Visit support <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div>
+        <details><summary>Is PetShift free?</summary><p>Pet parents can use PetShift for free. Sitters can also manage stays they’re invited to for free. Optional paid plans let sitters create their own stays or apply for a business texting number.</p></details>
+        <details><summary>Can I find a sitter here?</summary><p>PetShift is for people who already know each other. You choose your sitter, agree on dates and arrange payment directly with them.</p></details>
+        <details><summary>What if I’ve already been invited?</summary><p>Open the link your pet parent sent you on your phone. Sign in with the invited account and review the stay before it starts. New accounts need a supported mobile number and a verification code.</p></details>
+        <details id="safety"><summary>What can my sitter see?</summary><p>Your sitter can review the care plan before accepting. The address and contact details become available after acceptance. When the stay ends, shared records and reports may remain available to authorized participants.</p></details>
+        <details><summary>How do I know when care is done?</summary><p>You’ll see who marked a task complete and when. PetShift doesn’t track anyone’s location or independently verify care. For urgent help, contact the pet parent, backup contact or veterinarian directly.</p></details>
+        <details><summary>Can sitters send updates by text?</summary><p>Eligible sitters on the Texting plan can apply for a business number. Texting requires verification, carrier approval, number activation and the client’s permission.</p></details>
+      </div>
+    </section>
+    <section class="gv-access gv-wide" id="access" aria-labelledby="join">
+      <img src="assets/pip.webp" alt="Tabby cat peeking over a ledge" loading="lazy" width="2172" height="724">
+      <div><h2 id="join">Planning a stay?</h2>
+      <p>PetShift is available by invitation.</p>
+      <a class="gv-action" data-invite aria-haspopup="dialog" href="mailto:support@greenvital.app?subject=PetShift%20Access">Get early access <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </section>
   </main>
-  <footer class="gv-footer">
-   <div class="gv-shell gv-detail-footer">
-    <div>
-     <a class="gv-brand" href="/">
-      GreenVital
-     </a>
-     <p>
-      Useful apps for everyday life.
-     </p>
-    </div>
-    <nav aria-label="Footer navigation">
-     <a href="/apps/">
-      Our apps
-     </a>
-     <a href="/support/">
-      Help &amp; contact
-     </a>
-     <a href="/privacy/">
-      Privacy &amp; terms
-     </a>
+  <footer class="gv-footer gv-frame">
+    <a class="gv-brand" href="#top"><img alt="PetShift home" src="assets/petshift_wordmark.svg" width="150" height="40"></a>
+    <nav aria-label="Help and policies">
+      <a href="support/index.html">Support</a>
+      <a href="privacy/index.html">Privacy</a>
+      <a href="terms/index.html">Terms</a>
+      <a href="delete-account/index.html">Delete account</a>
     </nav>
-    <small>
-     © 2026 GreenVital LLC
-    </small>
-   </div>
+    <a href="https://greenvital.app/">© 2026 GreenVital LLC</a>
   </footer>
- </body>
+  <dialog class="gv-invite" aria-labelledby="access-head">
+    <button class="gv-close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <img src="assets/petshift_mark.svg" alt="" width="52" height="52">
+    <h2 id="access-head">Get early access</h2>
+    <p>Send us an email to request an invitation. Tell us if you’re a pet parent, a sitter or both.</p>
+    <a class="gv-action" href="mailto:support@greenvital.app?subject=PetShift%20Access">Open email <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <span>support@greenvital.app</span>
+    <p>Already have a stay invitation? Open the link your pet parent sent you.</p>
+  </dialog>
+  <dialog class="gv-zoom" aria-label="App screen">
+    <button class="gv-close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <img src="assets/petshift-parent-home-513.png" alt="">
+  </dialog>
+</body>
 </html>
