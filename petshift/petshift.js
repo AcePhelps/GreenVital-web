@@ -9,21 +9,27 @@
   const choices = [...document.querySelectorAll('[data-shot]')];
   const roles = [...document.querySelectorAll('.gv-toggle button')];
   const shots = {
-    home: ['parent-home', 'Parent Home. Jamie marked Maple’s breakfast and morning walk complete.'],
-    plan: ['stay-plan', 'Maple’s stay plan with meal and walk instructions.'],
-    report: ['reports', 'Maple’s family can read Jamie’s notes and review the six care activities.'],
-    today: ['sitter-today', 'Sitter Today. Fresh water is next for Maple, followed by backyard play and dinner.']
+    home: ['owner', 'Maple’s breakfast and walk are complete. Playtime and dinner are still on the schedule.',
+      'Jamie checked off breakfast and the morning walk. Next up for Maple is backyard play.'],
+    photo: ['photo', 'Maple carrying a blue ball on the park path. Jamie shared the photo with the 9:23 AM walk.',
+      'Tap a photo in the care list to see who shared it and when. You can save it to your phone.'],
+    report: ['recap', 'Maple’s daily report shows four completed activities, the walk photo and Jamie’s note about dinner.',
+      'All four activities are done. Jamie included a photo and a note about how Maple settled in after dinner.'],
+    today: ['sitter', 'Jamie’s checklist shows backyard play at 1:30 PM, then dinner at 5:30 PM. Completed tasks appear below.',
+      'See what’s next and check off care as you go. Tap the camera beside an activity to add a photo.'],
+    plan: ['plan', 'Care plan preview with Maple’s feeding instructions, leash reminder and schedule for her next visit.',
+      'Maple’s family left instructions for meals and walks, including where to find the food scoop.'],
+    invitation: ['invitation', 'Alex invited Jamie to care for Maple on January 1. Jamie can review the care plan, accept or decline.',
+      'Alex invited Jamie back for another visit. Jamie can see the hours and review the care plan before deciding.']
   };
   const views = {
     parent: {
       title: 'A peek into Maple’s day',
-      intro: 'See what Jamie checked off for Maple, what’s coming up and how the day ended.',
-      options: [['home','Follow today’s care'],['plan','Review the stay plan'],['report','Read the daily report']]
+      options: [['home','Follow today’s care'],['photo','Open the walk photo'],['report','Read the daily report']]
     },
     sitter: {
-      title: 'What’s next for Maple?',
-      intro: 'As Maple’s sitter, Jamie can check the routine, mark each task done and share a report with the family.',
-      options: [['today','Check the care list'],['home','See the parent’s view'],['report','See the report they get']]
+      title: 'A day with Maple',
+      options: [['today','Check the care list'],['invitation','Open a new invitation'],['plan','Review the care plan']]
     }
   };
   const compact = matchMedia('(max-width: 720px)');
@@ -50,9 +56,10 @@
     if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) toggleMenu(false);
   });
   function showShot(key) {
-    const [path, description] = shots[key];
+    const [path, description, caption] = shots[key];
     choices.forEach(button => button.setAttribute('aria-pressed', String(key === button.dataset.shot)));
-    screen.src = 'assets/petshift-' + path + '-513.png';
+    screen.src = 'assets/maple-' + path + '.webp';
+    one('#view-intro').textContent = caption;
     screen.alt = description;
     one('#screen-status').textContent = description;
   }
@@ -60,7 +67,6 @@
     const view = views[role];
     roles.forEach(button => button.setAttribute('aria-pressed', String(role === button.dataset.role)));
     one('#view-head').textContent = view.title;
-    one('#view-intro').textContent = view.intro;
     choices.forEach((button, i) => {
       button.dataset.shot = view.options[i][0];
       button.querySelector('span').textContent = view.options[i][1];
@@ -89,17 +95,44 @@
       one(a.hash).focus({preventScroll:true});
     });
   }
-  function zoom() {
+  const full = one('.gv-full');
+  function magnify(active) {
+    full.setAttribute('aria-pressed',String(active));
+    full.setAttribute('aria-label',active ? 'Zoom out of screenshot' : 'Zoom in on screenshot');
+    imageDialog.scrollLeft = 0;
+    imageDialog.scrollTop = 0;
+  }
+  full.addEventListener('click', () => magnify(full.getAttribute('aria-pressed') !== 'true'));
+  function showLarge() {
+    magnify(false);
+    const choice = choices.find(button => button.getAttribute('aria-pressed') === 'true');
+    imageDialog.querySelector('strong').textContent = choice.querySelector('span').textContent;
     const large = imageDialog.querySelector('img');
     large.src = screen.src;
     large.alt = screen.alt;
-    imageDialog.showModal();
     imageDialog.scrollTop = 0;
   }
+  function zoom() {
+    showLarge();
+    imageDialog.showModal();
+  }
+  function step(by) {
+    const current = choices.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    showShot(choices[(current + by + choices.length) % choices.length].dataset.shot);
+    showLarge();
+  }
+  imageDialog.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => step(Number(button.dataset.step)));
+  });
+  imageDialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
   one('.gv-phone').addEventListener('click', zoom);
   one('[data-walk]').addEventListener('click', e => {
     e.preventDefault();
     showRole('parent');
+    showShot('photo');
     zoom();
   });
   for (const el of document.querySelectorAll('[data-invite]')) {

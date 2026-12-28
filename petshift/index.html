@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://greenvital.app/petshift/assets/maple.webp">
   <link rel="icon" href="assets/petshift_mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/maple.webp">
-  <link rel="stylesheet" href="petshift.css">
-  <script src="petshift.js" defer></script>
+  <link rel="stylesheet" href="petshift.css?v=maple-inset">
+  <script src="petshift.js?v=maple-tour" defer></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="gv-symbols" xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +47,7 @@
         </div>
       </div>
       <svg class="gv-rays" aria-hidden="true" viewBox="0 0 95 95"><path d="M39 68Q25 64 9 64m41-16Q32 30 21 25m51 6L66 5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
-      <button aria-haspopup="dialog" data-walk class="gv-receipt" type="button" aria-label="Maple’s morning walk. See the check-in in PetShift">
+      <button aria-haspopup="dialog" data-walk class="gv-receipt" type="button" aria-label="Maple’s morning walk. See Jamie’s photo from the walk">
         <span class="gv-walk"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 21v9M24 22v8M13 25h8m-12-3c-3-1-4-3-4-6l3 2h11l3-7v-5l5 3 1 4 5 1-1 4h-5l-2 5m-6-5 7 3M14 18 7 6H3M7 6a2.5 2.5 0 1 1-4 2" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg></span>
         <span><strong>Morning walk</strong><small>Maple · 9:23 AM</small></span>
         <span class="gv-check"><svg aria-hidden="true"><use href="#check"/></svg></span>
@@ -71,18 +71,18 @@
           <button id="sitters" data-role="sitter" aria-pressed="false">Sitter</button>
         </div>
         <h2 id="view-head">A peek into <br>Maple’s day</h2>
-        <p id="view-intro">See what Jamie checked off for Maple, what’s coming up and how the day ended.</p>
+        <p id="view-intro">Jamie checked off breakfast and the morning walk. Next up for Maple is backyard play.</p>
         <div class="gv-list" role="group" aria-label="Choose an app screen">
           <button data-shot="home" aria-pressed="true"><span>Follow today’s care</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button data-shot="plan" aria-pressed="false"><span>Review the stay plan</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-shot="photo" aria-pressed="false"><span>Open the walk photo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <button data-shot="report" aria-pressed="false"><span>Read the daily report</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
       <div class="gv-device-area">
         <svg aria-hidden="true" class="gv-trail" viewBox="0 0 570 400" fill="none"><path d="M0 282C150 375 196 120 92 179S355 354 455 184 620 97 570 146" stroke="currentColor" stroke-dasharray="9 13" stroke-width="3" stroke-linecap="round"/></svg>
         <button class="gv-phone" aria-label="Enlarge app screen" aria-haspopup="dialog">
-          <img id="screen" src="assets/petshift-parent-home-513.png" loading="lazy" width="796" height="1680" alt="Parent Home. Jamie marked Maple’s breakfast and morning walk complete.">
-          <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          <span class="gv-handset"><img id="screen" src="assets/maple-owner.webp" loading="lazy" width="1290" height="2796" alt="Maple’s breakfast and walk are complete. Playtime and dinner are still on the schedule."></span>
+          <span class="gv-enlarge"><svg aria-hidden="true"><use href="#expand"/></svg>Enlarge</span>
         </button>
         <span class="gv-sr" aria-live="polite" id="screen-status"></span>
       </div>
@@ -125,8 +125,13 @@
     <p>Already have a stay invitation? Open the link your pet parent sent you.</p>
   </dialog>
   <dialog class="gv-zoom" aria-label="App screen">
-    <button class="gv-close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <img src="assets/petshift-parent-home-513.png" alt="">
+    <div class="gv-tools">
+      <button class="gv-close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <button data-step="-1" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button data-step="1" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <strong aria-live="polite"></strong>
+    </div>
+    <button class="gv-full" aria-label="Zoom in on screenshot" aria-pressed="false"><img src="assets/maple-owner.webp" alt=""></button>
   </dialog>
 </body>
 </html>
