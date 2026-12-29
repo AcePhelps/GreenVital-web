@@ -6,57 +6,32 @@
   const openButton = document.querySelector("[data-open-app]");
   const titleTarget = document.querySelector("[data-bridge-title]");
   const copyTarget = document.querySelector("[data-bridge-copy]");
-  const tokenPattern = /^[A-Za-z0-9_-]{43}$/;
-
-  function inviteDeepLinkFromSegments(segments) {
-    let inviteType;
-    let token;
-
-    if (segments.length === 3 && segments[0] === "invite") {
-      [, inviteType, token] = segments;
-    } else if (segments.length === 2) {
-      [inviteType, token] = segments;
-    } else {
-      return null;
-    }
-
-    if (!tokenPattern.test(token)) {
-      return null;
-    }
-
-    if (inviteType === "stay") {
-      return appScheme + "invite/" + token;
-    }
-
-    if (inviteType === "co-owner") {
-      return appScheme + "co-owner/" + token;
-    }
-
-    return null;
+  function inviteDeepLink(fragment) {
+    // Keep the private token in the fragment. Match PetShift's public link parser.
+    if ((path !== "/invite/" && path !== "/invite") || query ||
+        window.location.href.split("#", 1)[0].includes("?")) return null;
+    const match = /^#\/(stay|co-owner)\/([A-Za-z0-9_-]{43})$/.exec(fragment);
+    if (!match) return null;
+    const destination = match[1] === "stay" ? "invite" : "co-owner";
+    return appScheme + destination + "/" + match[2];
   }
 
-  function inviteDeepLink(hash) {
-    const pathSegments = path.split("/").filter(Boolean);
-    const hashSegments = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-
-    return (
-      inviteDeepLinkFromSegments(pathSegments) ||
-      inviteDeepLinkFromSegments(hashSegments)
-    );
-  }
-
-  if (path.startsWith("/invite/")) {
-    // A second invitation in the same tab may change only the fragment.
+  if (path === "/invite" || path.startsWith("/invite/")) {
+    // Moving focus should never replace the invitation fragment.
+    const main = document.getElementById("main");
+    document.querySelector('.gv-skip[href="#main"]')?.addEventListener("click", (event) => {
+      if (!main) return;
+      event.preventDefault();
+      main.tabIndex = -1;
+      main.focus();
+    });
     const heading = titleTarget?.textContent;
     const instructions = copyTarget?.textContent;
     const slot = document.createComment("Open in PetShift");
     openButton?.before(slot);
-    let initialized = false;
     let timer;
     function showInvitation() {
       const fragment = window.location.hash;
-      if (fragment === "#main" && initialized) return;
-      initialized = true;
       window.clearTimeout(timer);
       const target = inviteDeepLink(fragment);
       if (!target) {
